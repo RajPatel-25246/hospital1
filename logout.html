@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+
+<script>
+
+/* REGISTER */
+document.getElementById("registerForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let username = document.getElementById("regUsername").value;
+    let password = document.getElementById("regPassword").value;
+
+    if(localStorage.getItem(username)){
+        document.getElementById("message").innerHTML = "Username already exists ❌";
+        document.getElementById("message").style.color = "red";
+    } else {
+        localStorage.setItem(username, password);
+        document.getElementById("message").innerHTML = "Account Created Successfully ✅";
+        document.getElementById("message").style.color = "green";
+    }
+
+    document.getElementById("registerForm").reset();
+});
+
+/* LOGIN */
+document.getElementById("loginForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let username = document.getElementById("loginUsername").value;
+    let password = document.getElementById("loginPassword").value;
+
+    let storedPassword = localStorage.getItem(username);
+
+    if(storedPassword === password){
+        document.getElementById("authPage").classList.add("hidden");
+        document.getElementById("dashboardPage").classList.remove("hidden");
+    } else {
+        document.getElementById("message").innerHTML = "Invalid Username or Password ❌";
+        document.getElementById("message").style.color = "red";
+    }
+
+    document.getElementById("loginForm").reset();
+});
+
+/* LOGOUT */
+function logout(){
+    document.getElementById("dashboardPage").classList.add("hidden");
+    document.getElementById("authPage").classList.remove("hidden");
+}
+
+</script>
+
+</head>
+<body>
+    
+<script>
+        window.location.href = "index.html"
+
+</script>
+
+</body>
+</html>

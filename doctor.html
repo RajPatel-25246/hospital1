@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#0077b6,#00b4d8);
+    color:#fff;
+    transition:0.4s;
+}
+
+.dark-mode{
+    background: linear-gradient(135deg,#111,#222);
+}
+
+/* Glass Section */
+.section{
+    padding:60px 20px;
+    text-align:center;
+}
+
+.glass{
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    border-radius:20px;
+    padding:40px;
+    width:90%;
+    max-width:1100px;
+    margin:auto;
+    box-shadow:0 8px 30px rgba(0,0,0,0.3);
+}
+
+/* Counters */
+.counters{
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    flex-wrap:wrap;
+    margin-top:30px;
+}
+
+.counter-box{
+    font-size:22px;
+}
+
+.counter{
+    font-size:40px;
+    font-weight:bold;
+    color:#ffd60a;
+}
+
+/* Team Section */
+.team{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    flex-wrap:wrap;
+    margin-top:40px;
+}
+
+.doctor{
+    background: rgba(255,255,255,0.15);
+    padding:20px;
+    border-radius:15px;
+    width:220px;
+    transition:0.4s;
+}
+
+.doctor:hover{
+    transform: translateY(-10px);
+}
+
+.doctor img{
+    width:100%;
+    border-radius:15px;
+}
+
+.footer{
+    margin-top:40px;
+    font-size:14px;
+    opacity:0.8;
+}
+
+/* Dark Mode Button */
+.toggle-btn{
+    position:fixed;
+    top:20px;
+    right:20px;
+    padding:10px 15px;
+    border:none;
+    border-radius:20px;
+    cursor:pointer;
+    background:#000;
+    color:#fff;
+}
+
+</style>
+</head>
+<body>
+    <section class="section">
+    <div class="glass">
+        <h1>About HospitalCore</h1>
+        <p>We provide smart healthcare management solutions connecting doctors, patients and administrators in one powerful system.</p>
+
+        <!-- Animated Counters -->
+        <div class="counters">
+            <div class="counter-box">
+                <div class="counter" data-target="100">0</div>
+                Doctors
+            </div>
+            <div class="counter-box">
+                <div class="counter" data-target="5000">0</div>
+                Patients
+            </div>
+            <div class="counter-box">
+                <div class="counter" data-target="50">0</div>
+                Staff Members
+            </div>
+        </div>
+
+        <!-- Doctor Team -->
+        <h2 style="margin-top:50px;">Meet Our Doctors</h2>
+        <div class="team">
+            <div class="doctor">
+                <img src="D1.PNG">
+                <h3>Dr. Anupam Bhargava </h3>
+                <P>Chairman, Urinary Surgeon, Max Hospital, Saket</P>
+            </div>
+
+            <div class="doctor">
+                <img src="D2.PNG">
+                <h3>Dr. Monica Bambroo</h3>
+                <p>Dermato-Surgeon, Artemis Hospital, Gurgaon</p>
+                </div>
+
+            <div class="doctor">
+                <img src="D3.PNG">
+                <h3>Dr. Sabhyata Gupta</h3>
+                <p>Chairperson, Gynaecologist, Medanta-The Medicity, Gurgaon</p>
+            </div>
+
+            <div class="doctor">
+                <img src="D4.PNG">
+                <h3>Dr. Sanjay Sachdeva</h3>
+                <p>Vice Chairman, ENT Surgeon, Max Hospital, Saket</p>
+            </div>
+
+            
+        </div>
+
+
+        <div class="footer">
+            ❤️ Made by RAJ 
+        </div>
+    </div>
+</section>
+<script>
+// Counter Animation
+const counters = document.querySelectorAll('.counter');
+
+counters.forEach(counter => {
+    const updateCount = () => {
+        const target = +counter.getAttribute('data-target');
+        const count = +counter.innerText;
+        const speed = 50;
+        const increment = target / speed;
+
+        if(count < target){
+            counter.innerText = Math.ceil(count + increment);
+            setTimeout(updateCount, 30);
+        } else {
+            counter.innerText = target + "+";
+        }
+    };
+    updateCount();
+});
+
+// Dark Mode Toggle
+function toggleDark(){
+    document.body.classList.toggle("dark-mode");
+}
+</script>
+
+</body>
+</html>

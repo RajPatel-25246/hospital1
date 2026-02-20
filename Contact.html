@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Contact Us - Hospital</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    color:white;
+}
+
+/* Container */
+.container{
+    width:80%;
+    margin:60px auto;
+}
+
+.contact-info{
+    background:rgba(255,255,255,0.1);
+    padding:20px;
+    border-radius:10px;
+    margin-bottom:20px;
+}
+
+h2{
+    text-align:center;
+    font-size:36px;
+    margin-bottom:30px;
+}
+
+/* Glass Box */
+form{
+    background:rgba(255,255,255,0.1);
+    padding:25px;
+    border-radius:15px;
+    backdrop-filter:blur(10px);
+}
+
+/* Inputs */
+input, textarea{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:none;
+    border-radius:8px;
+    outline:none;
+}
+
+/* Button */
+button{
+    padding:12px 20px;
+    background:#00c6ff;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#0072ff;
+}
+
+/* Success Message */
+.success{
+    background:#00ff88;
+    color:black;
+    padding:10px;
+    border-radius:8px;
+    margin-bottom:15px;
+    display:none;
+    text-align:center;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+    <h2>Contact Us</h2>
+
+    <div class="contact-info">
+        <p><strong>Address:</strong> Vasantrao sakharam sanas Jr.college,dhayari phata,pune 411041 </p>
+        <p><strong>Phone:</strong> +91 9226040761</p>
+        <p><strong>Email:</strong> hospitalcore@gmail.com</p>
+    </div>
+
+
+    <div class="success" id="successMsg">
+        Message Sent Successfully!
+    </div>
+
+    <form id="contactForm">
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <input type="tel" placeholder="Phone Number" required>
+        <textarea rows="5" placeholder="Your Message" required></textarea>
+        <button type="submit">Send Message</button>
+    </form>
+</div>
+
+<script>
+document.getElementById("contactForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let msg = document.getElementById("successMsg");
+
+    // Show message
+    msg.style.display = "block";
+
+    // Clear form
+    this.reset();
+
+    // Hide after 3 seconds
+    setTimeout(function(){
+        msg.style.display = "none";
+    }, 2000);
+});
+</script>
+
+</body>
+</html>

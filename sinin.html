@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Sign Up</title>
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background:#dbeafe;
+}
+.container{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+.box{
+    width:400px;
+    padding:30px;
+    background:white;
+    border-radius:15px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    text-align:center;
+}
+input{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+}
+button{
+    width:100%;
+    padding:10px;
+    background:#1976d2;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <div class="box">
+        <h2>Create Account</h2>
+
+        <form id="registerForm">
+            <input type="email" id="regEmail" placeholder="Email" required>
+            <input type="tel" id="regPhone" placeholder="Phone Number" pattern="[0-9]{10}" required>
+            <input type="password" id="regPassword" placeholder="Password" required>
+            <button type="submit">Register</button>
+        </form>
+
+        <p>Already have account? <a href="login.html">Login</a></p>
+        <p id="msg"></p>
+    </div>
+</div>
+
+<script>
+document.getElementById("registerForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let email = document.getElementById("regEmail").value;
+    let phone = document.getElementById("regPhone").value;
+    let password = document.getElementById("regPassword").value;
+
+    if(localStorage.getItem(email) || localStorage.getItem(phone)){
+        document.getElementById("msg").innerHTML = "Email or Phone already registered ❌";
+        document.getElementById("msg").style.color = "red";
+    } else {
+        // Store using both email and phone
+        localStorage.setItem(email, password);
+        localStorage.setItem(phone, password);
+
+        document.getElementById("msg").innerHTML = "Account Created Successfully ✅";
+        document.getElementById("msg").style.color = "green";
+
+        setTimeout(() => {
+            window.location.href = "index.html";
+        }, 1000);
+    }
+});
+</script>
+
+</body>
+</html>

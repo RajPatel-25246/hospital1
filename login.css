@@ -1,0 +1,74 @@
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#dbeafe;   /* simple light background */
+}
+
+/* White Box */
+.login-box{
+    position:relative;
+    width:380px;
+    padding:40px;
+    border-radius:15px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    text-align:center;
+    overflow:hidden;
+}
+
+/* Background Image Inside Box */
+.login-box::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:url("doctor.png") no-repeat center center/cover;
+    opacity:1;   /* image halka dikhe */
+    z-index:0;
+}
+
+/* Form Content Above Image */
+.login-box *{
+    position:relative;
+    z-index:1;
+}
+
+.login-box h1{
+    color:#1976d2;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    border-radius:6px;
+    border:1px solid #ccc;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    background:#1976d2;
+    color:white;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#0d47a1;
+}
+
+a {
+    padding: 1px 1px;
+    text-decoration: none;
+}
+
+a:hover {
+    background-color: orange;
+}

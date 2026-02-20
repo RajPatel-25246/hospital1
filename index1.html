@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hospital Management</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- Top Navbar -->
+<header class="navbar">
+    <div class="logo">Hospital <span>Management</span></div>
+    <div><img src="login.png" class="login" alt="Hospital Image"></div>
+    <nav>
+        <a href="login.html">Logout</a>
+        <a href="#">Home</a>
+        <a href="#">Doctors</a>
+        <a href="#">Services</a>
+        <a href="Contact.html">Contact</a>
+        <a href="About.html">About us</a>
+    </nav>
+</header>
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-text">
+        <h1>Your Partner In Health <br> and Wellness</h1>
+        <p>We provide the best healthcare services with expert doctors and modern facilities.</p>
+        <a href="appoiment1.html" class="btn">Book an Appointment</a>
+    </div>
+    <div class="hero-img">
+        <img src="h.png" alt="Doctor">
+    </div>
+</section>
+
+<!-- Services Section -->
+<section class="services">
+    <h2>Our Healthcare Services</h2>
+    <div class="service-boxes">
+<a href="em.html">
+        <div class="card">
+            <h3>Emergency Department</h3>
+            <p>24/7 emergency medical services available.</p>
+        </div>
+</a>
+        <div class="card">
+            <h3>Pediatric Department</h3>
+            <p>Special care for infants and children.</p>
+        </div>
+
+        <div class="card">
+            <h3>General Physician</h3>
+            <p>Expert doctors for regular checkups.</p>
+        </div>
+
+        <div class="card">
+            <h3>Neurology</h3>
+            <p>Advanced brain and nerve treatments.</p>
+        </div>
+
+        <div class="card">
+            <h3>Cardiology</h3>
+            <p>Heart specialists with modern technology.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- Patient Registration Section -->
+<section class="registration">
+<h2>Patient Registration</h2>
+
+<form id="patientForm">
+    <input type="text" id="name" placeholder="Patient Name" required>
+    <input type="number" id="age" placeholder="Age" required>
+
+    <select id="gender" required>
+        <option value="">Select Gender</option>
+        <option>Male</option>
+        <option>Female</option>
+        <option>Other</option>
+    </select>
+
+    <select id="disease" required>
+        <option value="">Select Disease</option>
+        <option>Fever</option>
+        <option>Cold</option>
+        <option>Diabetes</option>
+        <option>Heart Disease</option>
+    </select>
+
+    <input type="date" id="date" required>
+
+    <button type="submit">Add Patient</button>
+</form>
+
+<h3>Patient Records</h3>
+
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Age</th>
+<th>Gender</th>
+<th>Disease</th>
+<th>Date</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody id="patientTable"></tbody>
+</table>
+</section>
+
+<script>
+let patients= JSON.parse(localStorage.getItem("patients")) || [];
+
+function displayPatients(){
+    let table = document.getElementById("patientTable");
+    table.innerHTML = "";
+
+    patients.forEach((patient, index) => {
+        table.innerHTML += `
+        <tr>
+            <td>${patient.name}</td>
+            <td>${patient.age}</td>
+            <td>${patient.gender}</td>
+            <td>${patient.disease}</td>
+            <td>${patient.date}</td>
+            <td><button onclick="deletePatient(${index})">Delete</button></td>
+        </tr>`;
+    });
+}
+
+document.getElementById("patientForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let patient = {
+        name: name.value,
+        age: age.value,
+        gender: gender.value,
+        disease: disease.value,
+        date: date.value
+    };
+
+    patients.push(patient);
+    localStorage.setItem("patients", JSON.stringify(patients));
+
+    displayPatients();
+    this.reset();
+});
+
+function deletePatient(index){
+    patients.splice(index,1);
+    localStorage.setItem("patients", JSON.stringify(patients));
+    displayPatients();
+}
+
+displayPatients();
+</script>
+
+</body>
+</html>

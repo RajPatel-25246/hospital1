@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Hospital Management System</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background:#dbeafe;
+}
+
+/* Center Container */
+.container{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+/* Box Design */
+.box{
+    width:400px;
+    padding:30px;
+    background:white;
+    border-radius:15px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    text-align:center;
+}
+
+h2{
+    color:#1976d2;
+}
+
+input, select{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    border-radius:6px;
+    border:1px solid #ccc;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    background:#1976d2;
+    color:white;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+button:hover{
+    background:#0d47a1;
+}
+
+table{
+    width:100%;
+    margin-top:20px;
+    border-collapse:collapse;
+}
+
+table, th, td{
+    border:1px solid #ccc;
+}
+
+th, td{
+    padding:8px;
+    text-align:center;
+}
+
+.hidden{
+    display:none;
+}
+
+hr{
+    margin:20px 0;
+}
+</style>
+</head>
+<body>
+
+<!-- REGISTER + LOGIN PAGE -->
+<div class="container" id="authPage">
+    <div class="box">
+
+        <h2>Create Account</h2>
+        <form id="registerForm">
+            <input type="text" id="regUsername" placeholder="Create Username" required>
+            <input type="password" id="regPassword" placeholder="Create Password" required>
+            <button type="submit">Register</button>
+        </form>
+
+        <hr>
+
+        <h2>Login</h2>
+        <form id="loginForm">
+            <input type="text" id="loginUsername" placeholder="Enter Username" required>
+            <input type="password" id="loginPassword" placeholder="Enter Password" required>
+            <button type="submit">Login</button>
+        </form>
+
+        <p id="message"></p>
+    </div>
+</div>
+
+<!-- DASHBOARD PAGE -->
+<div class="container hidden" id="dashboardPage">
+    <div class="box">
+        <h2>Book Appointment</h2>
+
+        <form id="appointmentForm">
+            <input type="text" id="patientName" placeholder="Patient Name" required>
+
+            <select id="doctor" required>
+                <option value="">Select Doctor</option>
+                <option>Dr. Sharma (Cardiologist)</option>
+                <option>Dr. Mehta (Dentist)</option>
+                <option>Dr. Khan (Neurologist)</option>
+            </select>
+
+            <input type="date" id="date" required>
+            <input type="time" id="time" required>
+
+            <button type="submit">Book Appointment</button>
+        </form>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Doctor</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="patientTable"></tbody>
+        </table>
+
+        <br>
+        <button onclick="logout()">Logout</button>
+    </div>
+</div>
+
+<script>
+
+/* REGISTER */
+document.getElementById("registerForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let username = document.getElementById("regUsername").value;
+    let password = document.getElementById("regPassword").value;
+
+    if(localStorage.getItem(username)){
+        document.getElementById("message").innerHTML = "Username already exists ❌";
+        document.getElementById("message").style.color = "red";
+    } else {
+        localStorage.setItem(username, password);
+        document.getElementById("message").innerHTML = "Account Created Successfully ✅";
+        document.getElementById("message").style.color = "green";
+    }
+
+    document.getElementById("registerForm").reset();
+});
+
+/* LOGIN */
+document.getElementById("loginForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let username = document.getElementById("loginUsername").value;
+    let password = document.getElementById("loginPassword").value;
+
+    let storedPassword = localStorage.getItem(username);
+
+    if(storedPassword === password){
+        document.getElementById("authPage").classList.add("hidden");
+        document.getElementById("dashboardPage").classList.remove("hidden");
+    } else {
+        document.getElementById("message").innerHTML = "Invalid Username or Password ❌";
+        document.getElementById("message").style.color = "red";
+    }
+
+    document.getElementById("loginForm").reset();
+});
+
+/* LOGOUT */
+function logout(){
+    document.getElementById("dashboardPage").classList.add("hidden");
+    document.getElementById("authPage").classList.remove("hidden");
+}
+
+/* APPOINTMENT SYSTEM */
+document.getElementById("appointmentForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let name = document.getElementById("patientName").value;
+    let doctor = document.getElementById("doctor").value;
+    let date = document.getElementById("date").value;
+    let time = document.getElementById("time").value;
+
+    let table = document.getElementById("patientTable");
+    let newRow = table.insertRow();
+
+    newRow.innerHTML = `
+        <td>${name}</td>
+        <td>${doctor}</td>
+        <td>${date}</td>
+        <td>${time}</td>
+        <td><button onclick="deleteRow(this)">Delete</button></td>
+    `;
+
+    document.getElementById("appointmentForm").reset();
+});
+
+/* DELETE */
+function deleteRow(btn){
+    btn.closest("tr").remove();
+}
+
+</script>
+
+</body>
+</html>

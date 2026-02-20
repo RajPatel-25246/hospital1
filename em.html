@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emergency Service</title>
+
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background:linear-gradient(to right,#cae9ff,#ffffff);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+/* Main Card */
+.box{
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    text-align:center;
+    width:420px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.1);
+}
+
+/* Heading */
+h1{
+    color:#0d6efd;
+    margin-bottom:25px;
+}
+
+/* Dropdown */
+select{
+    width:100%;
+    padding:12px;
+    border-radius:10px;
+    margin-bottom:15px;
+    font-size:15px;
+    border:1px solid #ccc;
+    outline:none;
+}
+
+select:focus{
+    border:1px solid #0d6efd;
+}
+
+/* Call Button */
+.call-btn{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:25px;
+    font-size:16px;
+    font-weight:bold;
+    background:#0d6efd;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+    margin-bottom:10px;
+}
+
+.call-btn:hover{
+    background:#084298;
+}
+
+/* Location Button */
+.location-btn{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:25px;
+    font-size:16px;
+    font-weight:bold;
+    background:#198754;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.location-btn:hover{
+    background:#146c43;
+}
+
+/* Status Text */
+#status{
+    margin-top:20px;
+    font-weight:bold;
+    color:#333;
+}
+
+/* Note */
+.note{
+    font-size:13px;
+    margin-top:15px;
+    color:#666;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <h1>🚑 Emergency Service</h1>
+
+    <select id="emergencyNumber">
+        <option value="108">🚑 Ambulance - 108</option>
+        <option value="102">🚑 Govt Ambulance - 102</option>
+        <option value="100">👮 Police - 100</option>
+        <option value="101">🔥 Fire Brigade - 101</option>
+        <option value="112">🆘 National Emergency - 112</option>
+    </select>
+
+    <button class="call-btn" onclick="makeCall()">
+        Call Selected Number
+    </button>
+
+    <button class="location-btn" onclick="sendEmergency()">
+        Send Live Location
+    </button>
+
+    <p id="status"></p>
+
+    <div class="note">
+        Use only in real emergency situations.
+    </div>
+</div>
+
+<script>
+(function(){
+    emailjs.init("NV0xCOpywdnjm_Sdf");
+})();
+
+function makeCall(){
+    let number = document.getElementById("emergencyNumber").value;
+    window.location.href = "tel:" + number;
+}
+
+function sendEmergency(){
+
+    if(navigator.geolocation){
+
+        document.getElementById("status").innerText =
+        "Fetching live location...";
+
+        navigator.geolocation.getCurrentPosition(function(position){
+
+            let lat = position.coords.latitude;
+            let lon = position.coords.longitude;
+            let time = new Date().toLocaleString();
+
+            emailjs.send("service_jd2rura","template_h5g7wzv",{
+                latitude: lat,
+                longitude: lon,
+                time: time
+            })
+            .then(function(){
+                document.getElementById("status").innerHTML =
+                "Emergency Alert Sent Successfully.";
+            }, function(error){
+                document.getElementById("status").innerHTML =
+                "Failed to send alert.";
+            });
+
+        });
+
+    } else{
+        document.getElementById("status").innerText =
+        "Geolocation not supported.";
+    }
+}
+</script>
+
+</body>
+</html>

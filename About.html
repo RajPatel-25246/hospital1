@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About HospitalCore</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#0077b6,#00b4d8);
+    color:#fff;
+    transition:0.4s;
+}
+
+.dark-mode{
+    background: linear-gradient(135deg,#111,#222);
+}
+
+/* Glass Section */
+.section{
+    padding:60px 20px;
+    text-align:center;
+}
+
+.glass{
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    border-radius:20px;
+    padding:40px;
+    width:90%;
+    max-width:1100px;
+    margin:auto;
+    box-shadow:0 8px 30px rgba(0,0,0,0.3);
+}
+
+/* Counters */
+.counters{
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    flex-wrap:wrap;
+    margin-top:30px;
+}
+
+.counter-box{
+    font-size:22px;
+}
+
+.counter{
+    font-size:40px;
+    font-weight:bold;
+    color:#ffd60a;
+}
+
+/* Team Section */
+.team{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    flex-wrap:wrap;
+    margin-top:40px;
+}
+
+.doctor{
+    background: rgba(255,255,255,0.15);
+    padding:20px;
+    border-radius:15px;
+    width:100px;
+    transition:0.4s;
+}
+
+.doctor:hover{
+    transform: translateY(-10px);
+}
+
+.doctor img{
+    width:100%;
+    border-radius:15px;
+}
+
+.footer{
+    margin-top:40px;
+    font-size:14px;
+    opacity:0.8;
+}
+
+/* Dark Mode Button */
+.toggle-btn{
+    position:fixed;
+    top:20px;
+    right:20px;
+    padding:10px 15px;
+    border:none;
+    border-radius:20px;
+    cursor:pointer;
+    background:#000;
+    color:#fff;
+}
+</style>
+</head>
+
+<body>
+
+<button class="toggle-btn" onclick="toggleDark()">Toggle Dark Mode</button>
+
+<section class="section">
+    <div class="glass">
+        <h1>About HospitalCore</h1>
+        <p>We provide smart healthcare management solutions connecting doctors, patients and administrators in one powerful system.</p>
+
+        <!-- Doctor Team -->
+        <h2 style="margin-top:50px;">MEET OUR TEAM</h2>
+        <div class="team">
+            <div class="doctor">
+                <img src="D1.PNG">
+                <h3>Dr. Anupam Bhargava </h3>
+                <P>Chairman, Urinary Surgeon, Max Hospital, Saket</P>
+            </div>
+
+            <div class="doctor">
+                <img src="D2.PNG">
+                <h3>Dr. Monica Bambroo</h3>
+                <p>Dermato-Surgeon, Artemis Hospital, Gurgaon</p>
+                </div>
+
+            <div class="doctor">
+                <img src="D3.PNG">
+                <h3>Dr. Sabhyata Gupta</h3>
+                <p>Chairperson, Gynaecologist, Medanta-The Medicity, Gurgaon</p>
+            </div>
+
+            <div class="doctor">
+                <img src="D4.PNG">
+                <h3>Dr. Sanjay Sachdeva</h3>
+                <p>Vice Chairman, ENT Surgeon, Max Hospital, Saket</p>
+            </div>
+
+             <div class="doctor">
+                <img src="D5.PNG">
+                <h3>Dr. Naresh Trehan </h3>
+                <P> Chief Cardiac Surgeon, Medanta-The Medicity, Gurgaon</P>
+            </div>
+
+             <div class="doctor">
+                <img src="D6.PNG">
+                <h3>Dr. IPS Oberoi</h3>
+                <P>Chairperson, Orthopaedics Surgeon, Artemis Hospital, Gurgaon</P>
+            </div>
+
+             <div class="doctor">
+                <img src="D7.PNG">
+                <h3>Dr. K S Iyer</h3>
+                <P>Executive Director, Paediatric Cardiac Surgery, Fortis Hospital, Okhla</P>
+            </div>
+
+             <div class="doctor">
+                <img src="D8.PNG">
+                <h3>Dr. Arun Prasad</h3>
+                <P>Surgical Gastroenterologist, Apollo Hospital, Delhi</P>
+            </div>
+
+             <div class="doctor">
+                <img src="D9.PNG">
+                <h3>Dr. V P Singh</h3>
+                <P>Chairman, Neurosurgeon, Medanta-The Medicity, Gurgaon</P>
+            </div>
+
+             <div class="doctor">
+                <img src="D10.PNG">
+                <h3>Dr. Rahul Bhargava</h3>
+                <P>Oncologist, Fortis Memorial Research Institute, Gurgaon</P>
+            </div>
+        </div>
+
+        <h2 style="margin-top:50px;">MEET OUR DEVELOPARS</h2>
+        <div class="team">
+            <div class="doctor">
+                <img src="D11.PNG">
+                <h3>MR. RAJ PATEL </h3>
+                <P>WEBSITE CREATER class 11th sci</P>
+            </div>
+
+            <div class="doctor">
+                <img src="D12.PNG">
+                <h3>MR. RAVI PATEL</h3>
+                <P>OWNER OF TEAM class 3rd year</P>
+            </div>
+
+            <div class="doctor" style="width: auto;">
+                <div style="display: flex; flex-direction: row; gap: 10px;">
+                    <img src="D11.PNG" style="width: 120px; height: 100px;">
+                    <img src="D12.PNG" style="width: 120px; height: 100px;">
+                </div>
+                <h3>MR. RAJ & RAVI</h3>
+                <P>DESINER OF WEBSITE we are brothers</P>
+            </div>
+        </div>
+        
+        <div class="footer">
+            ❤️ Made by RAJ 
+        </div>
+    </div>
+</section>
+<script>
+// Dark Mode Toggle
+function toggleDark(){
+    document.body.classList.toggle("dark-mode");
+}
+</script>
+
+</body>
+</html>
